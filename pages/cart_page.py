@@ -11,7 +11,6 @@ class CartPage(BasePage):
     CART_QTY = (By.CSS_SELECTOR, ".header-links .cart-qty")
     BAR_NOTIFICATION = (By.CSS_SELECTOR, "#bar-notification")
     BAR_NOTIFICATION_CLOSE = (By.CSS_SELECTOR, "#bar-notification span.close")
-    CART_ITEM_ROWS = (By.CSS_SELECTOR, "tr.cart-item-row")
     PRODUCT_NAMES = (By.CSS_SELECTOR, "tr.cart-item-row a.product-name")
     REMOVE_CHECKBOXES = (By.CSS_SELECTOR, "tr.cart-item-row input[name='removefromcart']")
     UPDATE_CART_BTN = (By.CSS_SELECTOR, "input[name='updatecart']")
@@ -21,13 +20,13 @@ class CartPage(BasePage):
         close_buttons = self.driver.find_elements(*self.BAR_NOTIFICATION_CLOSE)
         if close_buttons and close_buttons[0].is_displayed():
             close_buttons[0].click()
-            WebDriverWait(self.driver, 5).until(
+            WebDriverWait(self.driver, 3).until(
                 expected_conditions.invisibility_of_element_located(
                     self.BAR_NOTIFICATION
                 )
             )
         self.click(self.CART_NAV_LINK)
-        WebDriverWait(self.driver, 5).until(
+        WebDriverWait(self.driver, 3).until(
             expected_conditions.visibility_of_element_located(
                 self.ORDER_SUMMARY_CONTENT
             )
@@ -51,7 +50,7 @@ class CartPage(BasePage):
         )
         self.click(checkbox_locator)
         self.click(self.UPDATE_CART_BTN)
-        WebDriverWait(self.driver, 5).until(
+        WebDriverWait(self.driver, 3).until(
             lambda d: product_name not in self.get_cart_item_names()
         )
 
@@ -62,11 +61,11 @@ class CartPage(BasePage):
             for checkbox in checkboxes:
                 checkbox.click()
             self.click(self.UPDATE_CART_BTN)
-            WebDriverWait(self.driver, 5).until(lambda d: self.is_cart_empty())
+            WebDriverWait(self.driver, 3).until(lambda d: self.is_cart_empty())
 
     def get_empty_cart_message(self):
         try:
-            element = WebDriverWait(self.driver, 5).until(
+            element = WebDriverWait(self.driver, 3).until(
                 expected_conditions.visibility_of_element_located(
                     self.ORDER_SUMMARY_CONTENT
                 )

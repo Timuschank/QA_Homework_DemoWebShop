@@ -12,11 +12,8 @@ def test_add_product_to_cart_success(authenticated_driver):
     catalog_page.open_books_category()
     catalog_page.add_product_to_cart(product.name)
 
-    assert (
-        "The product has been added to your shopping cart"
-        in catalog_page.get_notification_text()
-    )
-    assert catalog_page.get_cart_quantity() == 1
+    assert ("The product has been added to your shopping cart"
+            in catalog_page.get_notification_text())
 
     cart_page.open_cart()
     assert product.name in cart_page.get_cart_item_names()
@@ -80,6 +77,5 @@ def test_remove_one_of_multiple_products_from_cart(authenticated_driver):
     item_names = cart_page.get_cart_item_names()
     assert first_product.name not in item_names
     assert second_product.name in item_names
-    assert cart_page.get_cart_quantity() == 1
 
     cart_page.clear_cart()

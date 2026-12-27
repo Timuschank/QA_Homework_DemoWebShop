@@ -12,7 +12,10 @@ class LoginPage(BasePage):
     PASSWORD_INPUT = (By.ID, "Password")
     LOGIN_BTN = (By.CSS_SELECTOR, "input.login-button")
     LOGOUT_LINK = (By.CSS_SELECTOR, "a.ico-logout")
-    EMAIL_ERROR_MESSAGE = (By.CSS_SELECTOR, "span[data-valmsg-for='Email']")
+    EMAIL_ERROR_MESSAGE = (
+        By.CSS_SELECTOR,
+        "span.field-validation-error[data-valmsg-for='Email']",
+    )
     VALIDATION_SUMMARY_ERROR = (By.CSS_SELECTOR, "div.validation-summary-errors")
 
     def open_login_form(self):
@@ -29,7 +32,7 @@ class LoginPage(BasePage):
 
     def is_logged_in(self):
         try:
-            WebDriverWait(self.driver, 5).until(
+            WebDriverWait(self.driver, 3).until(
                 expected_conditions.visibility_of_element_located(self.LOGOUT_LINK)
             )
             return True
@@ -38,12 +41,9 @@ class LoginPage(BasePage):
 
     def get_error_message(self):
         try:
-            element = WebDriverWait(self.driver, 5).until(
-                lambda d: (
-                    el
-                    if (el := d.find_element(*self.EMAIL_ERROR_MESSAGE)).is_displayed()
-                    and el.text.strip()
-                    else False
+            element = WebDriverWait(self.driver, 3).until(
+                expected_conditions.visibility_of_element_located(
+                    self.EMAIL_ERROR_MESSAGE
                 )
             )
             return element.text.strip()
@@ -52,7 +52,7 @@ class LoginPage(BasePage):
 
     def get_validation_error(self):
         try:
-            element = WebDriverWait(self.driver, 5).until(
+            element = WebDriverWait(self.driver, 3).until(
                 expected_conditions.visibility_of_element_located(
                     self.VALIDATION_SUMMARY_ERROR
                 )

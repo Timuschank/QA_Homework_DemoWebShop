@@ -26,7 +26,8 @@ def test_login_with_wrong_email(driver):
     login_page.fill_email(INVALID_EMAIL)
     login_page.fill_password(VALID_PASSWORD)
 
-    assert "Please enter a valid email address." in login_page.get_error_message()
+    assert ("Please enter a valid email address."
+            in login_page.get_error_message())
 
 
 def test_login_with_wrong_password(driver):
@@ -38,9 +39,8 @@ def test_login_with_wrong_password(driver):
     login_page.fill_password(INVALID_PASSWORD)
     login_page.submit_login()
 
-    assert (
-        "The credentials provided are incorrect" in login_page.get_validation_error()
-    )
+    assert ("The credentials provided are incorrect"
+            in login_page.get_validation_error())
 
 
 def test_login_with_unregistered_user(driver):
@@ -52,4 +52,5 @@ def test_login_with_unregistered_user(driver):
     login_page.fill_password(VALID_PASSWORD)
     login_page.submit_login()
 
-    assert "No customer account found" in login_page.get_validation_error()
+    assert ("No customer account found"
+            in login_page.get_validation_error())

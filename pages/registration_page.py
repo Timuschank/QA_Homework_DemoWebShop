@@ -18,12 +18,13 @@ class RegistrationPage(BasePage):
     REGISTER_BTN = (By.ID, "register-button")
     CONTINUE_BTN = (By.CSS_SELECTOR, "input.register-continue-button")
     RESULT_MESSAGE = (By.CSS_SELECTOR, "div.result")
-    LOGOUT_LINK = (By.CSS_SELECTOR, "a.ico-logout")
-    EMAIL_ERROR_MESSAGE = (By.CSS_SELECTOR, "span[data-valmsg-for='Email']")
-    PASSWORD_ERROR_MESSAGE = (By.CSS_SELECTOR, "span[data-valmsg-for='Password']")
-    CONFIRM_PASSWORD_ERROR_MESSAGE = (
+    EMAIL_ERROR_MESSAGE = (
         By.CSS_SELECTOR,
-        "span[data-valmsg-for='ConfirmPassword']",
+        "span.field-validation-error[data-valmsg-for='Email']",
+    )
+    PASSWORD_ERROR_MESSAGE = (
+        By.CSS_SELECTOR,
+        "span.field-validation-error[data-valmsg-for='Password']",
     )
     EXISTS_ERROR_MESSAGE = (By.CSS_SELECTOR, "div.validation-summary-errors")
 
@@ -57,33 +58,19 @@ class RegistrationPage(BasePage):
     def submit_after_register_continue(self):
         self.click(self.CONTINUE_BTN)
 
-    def is_logged_in(self):
-        try:
-            WebDriverWait(self.driver, 5).until(
-                expected_conditions.visibility_of_element_located(self.LOGOUT_LINK)
-            )
-            return True
-        except TimeoutException:
-            return False
-
     def get_registration_result(self):
         try:
-            element = WebDriverWait(self.driver, 5).until(
+            element = WebDriverWait(self.driver, 3).until(
                 expected_conditions.visibility_of_element_located(self.RESULT_MESSAGE)
             )
             return element.text.strip()
         except TimeoutException:
             return ""
 
-    def _wait_for_error_text(self, locator, timeout=5):
+    def _wait_for_error_text(self, locator, timeout=3):
         try:
             element = WebDriverWait(self.driver, timeout).until(
-                lambda d: (
-                    el
-                    if (el := d.find_element(*locator)).is_displayed()
-                    and el.text.strip()
-                    else False
-                )
+                expected_conditions.visibility_of_element_located(locator)
             )
             return element.text.strip()
         except TimeoutException:
@@ -97,7 +84,7 @@ class RegistrationPage(BasePage):
 
     def get_exists_error_message(self):
         try:
-            element = WebDriverWait(self.driver, 5).until(
+            element = WebDriverWait(self.driver, 3).until(
                 expected_conditions.visibility_of_element_located(
                     self.EXISTS_ERROR_MESSAGE
                 )
